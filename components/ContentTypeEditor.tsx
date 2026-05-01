@@ -36,7 +36,7 @@ export function ContentTypeEditor({ contentType, onSave, onDelete }: Props) {
     <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
       <div className="flex items-center gap-3 p-4">
         <button
-          onClick={() => onSave({ ...ct, enabled: !ct.enabled })}
+          onClick={() => onSave({ ...contentType, enabled: !contentType.enabled })}
           className={`w-11 h-6 rounded-full transition-colors shrink-0 ${
             ct.enabled ? 'bg-violet-600' : 'bg-gray-300'
           }`}

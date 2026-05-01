@@ -11,11 +11,13 @@ import type { Config, ProductionPackage } from '@/types'
 function ResultsView({
   packages,
   onReset,
+  episodeTitle,
 }: {
   packages: ProductionPackage[]
   onReset: () => void
+  episodeTitle: string
 }) {
-  const types = [...new Set(packages.map(p => p.content_type.name))]
+  const types = [...new Set(packages.map(p => p.content_type.name))].sort()
   const [activeTab, setActiveTab] = useState(types[0] ?? '')
   const filtered = packages.filter(p => p.content_type.name === activeTab)
 
@@ -27,7 +29,7 @@ function ResultsView({
           <p className="text-gray-400 text-sm">{packages.length} peça(s) de conteúdo</p>
         </div>
         <div className="flex gap-3">
-          <ExportButton episodeTitle="Episódio" packages={packages} />
+          <ExportButton episodeTitle={episodeTitle || 'Episódio'} packages={packages} />
           <button onClick={onReset} className="text-sm text-gray-500 hover:text-violet-600 underline">
             Novo episódio
           </button>
@@ -57,6 +59,7 @@ function ResultsView({
 
 export default function Home() {
   const [config, setConfig] = useState<Config | null>(null)
+  const [episodeTitle, setEpisodeTitle] = useState<string>('')
   const { appState, progress, packages, error, generate, reset } = useGenerate()
 
   useEffect(() => {
@@ -65,8 +68,9 @@ export default function Home() {
 
   if (!config) return null
 
-  const handleSubmit = (srtContent: string, episodeTitle: string) => {
-    generate(srtContent, episodeTitle, config)
+  const handleSubmit = (srtContent: string, title: string) => {
+    setEpisodeTitle(title)
+    generate(srtContent, title, config)
   }
 
   if (appState === 'idle') {
@@ -133,7 +137,7 @@ export default function Home() {
   }
 
   if (appState === 'done') {
-    return <ResultsView packages={packages} onReset={reset} />
+    return <ResultsView packages={packages} onReset={reset} episodeTitle={episodeTitle} />
   }
 
   return null

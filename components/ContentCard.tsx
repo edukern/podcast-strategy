@@ -15,7 +15,8 @@ const TYPE_COLORS: Record<string, string> = {
 }
 
 export function ContentCard({ pkg }: Props) {
-  const [expanded, setExpanded] = useState(false)
+  const [expandedScript, setExpandedScript] = useState(false)
+  const [expandedSlides, setExpandedSlides] = useState(false)
   const [copied, setCopied] = useState(false)
 
   const colorClass = TYPE_COLORS[pkg.content_type.id] ?? 'bg-gray-100 text-gray-800'
@@ -69,13 +70,13 @@ export function ContentCard({ pkg }: Props) {
           <div>
             <p className="text-xs font-medium text-gray-600 mb-1">Script de Tipografia</p>
             <div className="bg-gray-50 rounded-lg p-3 text-xs font-mono text-gray-700 space-y-1">
-              {pkg.kinetic_script.slice(0, expanded ? undefined : 4).map((l, i) => (
+              {pkg.kinetic_script.slice(0, expandedScript ? undefined : 4).map((l, i) => (
                 <div key={i}><span className="text-gray-400">[{l.timing_hint}]</span> {l.text}</div>
               ))}
-              {!expanded && pkg.kinetic_script.length > 4 && (
-                <p className="text-violet-500 cursor-pointer" onClick={() => setExpanded(true)}>
+              {!expandedScript && pkg.kinetic_script.length > 4 && (
+                <button className="text-violet-500 cursor-pointer" onClick={() => setExpandedScript(true)}>
                   + {pkg.kinetic_script.length - 4} linhas
-                </p>
+                </button>
               )}
             </div>
           </div>
@@ -85,14 +86,14 @@ export function ContentCard({ pkg }: Props) {
           <div>
             <p className="text-xs font-medium text-gray-600 mb-1">Slides ({pkg.slides.length})</p>
             <div className="space-y-2">
-              {pkg.slides.slice(0, expanded ? undefined : 2).map(slide => (
+              {pkg.slides.slice(0, expandedSlides ? undefined : 2).map(slide => (
                 <div key={slide.slide_number} className="bg-gray-50 rounded-lg p-3 text-xs">
                   <p className="font-medium text-gray-700">Slide {slide.slide_number}: {slide.title}</p>
                   <p className="text-gray-500 mt-1">{slide.body}</p>
                 </div>
               ))}
-              {!expanded && pkg.slides.length > 2 && (
-                <button className="text-xs text-violet-500" onClick={() => setExpanded(true)}>
+              {!expandedSlides && pkg.slides.length > 2 && (
+                <button className="text-xs text-violet-500" onClick={() => setExpandedSlides(true)}>
                   + {pkg.slides.length - 2} slides
                 </button>
               )}
