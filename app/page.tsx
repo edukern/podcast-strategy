@@ -2,9 +2,58 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { SRTUpload } from '@/components/SRTUpload'
+import { ContentCard } from '@/components/ContentCard'
+import { ExportButton } from '@/components/ExportButton'
 import { loadConfig } from '@/lib/config'
 import { useGenerate } from '@/hooks/useGenerate'
-import type { Config } from '@/types'
+import type { Config, ProductionPackage } from '@/types'
+
+function ResultsView({
+  packages,
+  onReset,
+}: {
+  packages: ProductionPackage[]
+  onReset: () => void
+}) {
+  const types = [...new Set(packages.map(p => p.content_type.name))]
+  const [activeTab, setActiveTab] = useState(types[0] ?? '')
+  const filtered = packages.filter(p => p.content_type.name === activeTab)
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 py-8">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">Estratégia Gerada</h1>
+          <p className="text-gray-400 text-sm">{packages.length} peça(s) de conteúdo</p>
+        </div>
+        <div className="flex gap-3">
+          <ExportButton episodeTitle="Episódio" packages={packages} />
+          <button onClick={onReset} className="text-sm text-gray-500 hover:text-violet-600 underline">
+            Novo episódio
+          </button>
+        </div>
+      </div>
+      <div className="flex gap-2 overflow-x-auto mb-6 pb-1">
+        {types.map(type => (
+          <button
+            key={type}
+            onClick={() => setActiveTab(type)}
+            className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              activeTab === type
+                ? 'bg-violet-600 text-white'
+                : 'bg-white border border-gray-200 text-gray-600 hover:border-violet-300'
+            }`}
+          >
+            {type} ({packages.filter(p => p.content_type.name === type).length})
+          </button>
+        ))}
+      </div>
+      <div className="space-y-4">
+        {filtered.map((pkg, i) => <ContentCard key={i} pkg={pkg} />)}
+      </div>
+    </div>
+  )
+}
 
 export default function Home() {
   const [config, setConfig] = useState<Config | null>(null)
@@ -83,11 +132,9 @@ export default function Home() {
     )
   }
 
-  // appState === 'done' — placeholder until Task 10 adds ResultsView
-  return (
-    <div className="flex flex-col items-center justify-center min-h-[80vh]">
-      <p className="text-gray-500">{packages.length} peça(s) gerada(s) — resultados em breve</p>
-      <button onClick={reset} className="mt-4 text-violet-600 underline text-sm">Novo episódio</button>
-    </div>
-  )
+  if (appState === 'done') {
+    return <ResultsView packages={packages} onReset={reset} />
+  }
+
+  return null
 }
