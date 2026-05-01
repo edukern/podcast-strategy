@@ -1,0 +1,82 @@
+{
+  "podcast": {
+    "name": "Sinápticos",
+    "niche": "neurociência e aprendizagem",
+    "hosts": [
+      { "name": "Edu", "role": "Learning Designer" },
+      { "name": "Paulo", "role": "Neurocientista" }
+    ],
+    "tone": "acessível, científico mas sem academicismo, curioso e direto",
+    "language": "pt-BR"
+  },
+  "content_types": [
+    {
+      "id": "reel_tipografia",
+      "name": "Reel — Tipografia Cinética",
+      "enabled": true,
+      "platforms": ["Instagram Reels", "TikTok", "YouTube Shorts"],
+      "duration": { "min": 30, "max": 60 },
+      "count": 3,
+      "description": "Fundo limpo, tipografia animada palavra por palavra, sem corte de vídeo. Estilo James Clear.",
+      "best_practices": [
+        "Começar com a frase mais intrigante do trecho",
+        "Máximo 8 palavras por linha na tela",
+        "Última frase deve gerar curiosidade ou CTA",
+        "Usar fundo branco ou creme com tipografia preta bold"
+      ],
+      "output_includes": ["timestamps", "transcript", "kinetic_script", "caption", "hashtags", "editing_notes"]
+    },
+    {
+      "id": "reel_corte",
+      "name": "Reel — Corte dos Hosts",
+      "enabled": true,
+      "platforms": ["Instagram Reels", "TikTok", "YouTube Shorts"],
+      "duration": { "min": 45, "max": 90 },
+      "count": 2,
+      "description": "Corte direto da gravação mostrando a troca entre os hosts.",
+      "best_practices": [
+        "Iniciar no meio de uma frase impactante, não no começo da resposta",
+        "Priorizar momentos onde um host reage visivelmente ao outro",
+        "Incluir legenda automática no estilo CapCut",
+        "Cortar no momento exato de uma virada ou insight"
+      ],
+      "output_includes": ["timestamps", "transcript", "caption", "hashtags", "editing_notes", "cut_instructions"]
+    },
+    {
+      "id": "carrossel",
+      "name": "Carrossel",
+      "enabled": true,
+      "platforms": ["Instagram", "LinkedIn"],
+      "slides": { "min": 5, "max": 8 },
+      "count": 2,
+      "description": "Sequência de slides explicando um conceito de forma visual e progressiva.",
+      "best_practices": [
+        "Slide 1: pergunta ou afirmação provocativa que gere curiosidade",
+        "Slides 2-N: uma ideia por slide, linguagem direta e visual",
+        "Último slide: CTA + seguir o podcast",
+        "Manter consistência visual entre os slides"
+      ],
+      "output_includes": ["timestamps", "slides_content", "caption", "hashtags"]
+    },
+    {
+      "id": "youtube_cut",
+      "name": "Corte YouTube",
+      "enabled": true,
+      "platforms": ["YouTube"],
+      "duration": { "min": 180, "max": 600 },
+      "count": 2,
+      "description": "Trecho com narrativa completa: gancho claro, desenvolvimento e conclusão.",
+      "best_practices": [
+        "Gancho nos primeiros 10 segundos — deve provocar curiosidade imediata",
+        "Preferir momentos com exemplo prático, analogia ou história",
+        "Título deve ser uma pergunta ou promessa específica e verificável",
+        "Incluir conceito de thumbnail com elemento visual forte"
+      ],
+      "output_includes": ["timestamps", "transcript", "title_suggestions", "description", "thumbnail_concept"]
+    }
+  ],
+  "defaults": {
+    "hashtags": ["#neurociencia", "#aprendizagem", "#sinapticos", "#podcast", "#neurodidatica"],
+    "cta": "Segue o Sinápticos para mais conteúdo como esse 🧠"
+  }
+}
