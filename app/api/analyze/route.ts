@@ -12,6 +12,10 @@ export async function POST(req: NextRequest) {
       episodeTitle: string
     }
 
+    if (!segments || !Array.isArray(segments) || !config?.content_types || !episodeTitle) {
+      return NextResponse.json({ error: 'Payload inválido' }, { status: 400 })
+    }
+
     const enabledTypes = config.content_types.filter(t => t.enabled)
     if (enabledTypes.length === 0) {
       return NextResponse.json({ error: 'Nenhum tipo de conteúdo habilitado' }, { status: 400 })
@@ -71,6 +75,10 @@ Regras:
 
     const raw = await callClaude(prompt, 4096)
     const contentMap = extractJSON(raw) as { moments: ContentMoment[] }
+
+    if (!Array.isArray(contentMap.moments)) {
+      throw new Error('Resposta da IA não contém um array de momentos')
+    }
 
     return NextResponse.json(contentMap)
   } catch (error) {

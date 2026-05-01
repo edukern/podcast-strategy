@@ -38,7 +38,7 @@ async function generatePackage(
     out.includes('thumbnail_concept')
       ? `"thumbnail_concept": "descrição visual detalhada da thumbnail"`
       : null,
-    `"caption": "legenda completa pronta para postar em ${contentType.platforms[0]}"`,
+    `"caption": "legenda completa pronta para postar em ${contentType.platforms[0] ?? 'redes sociais'}"`,
     `"hashtags": ${JSON.stringify(config.defaults.hashtags)}`,
     out.includes('editing_notes')
       ? `"editing_notes": "instruções específicas de edição para este trecho"`
@@ -91,10 +91,18 @@ ${contentType.id === 'carrossel' ? `Para slides: gere entre ${contentType.slides
 }
 
 export async function POST(req: NextRequest) {
-  const { moments, segments, config } = await req.json() as {
-    moments: ContentMoment[]
-    segments: SRTSegment[]
-    config: Config
+  let moments: ContentMoment[], segments: SRTSegment[], config: Config
+  try {
+    const body = await req.json() as {
+      moments: ContentMoment[]
+      segments: SRTSegment[]
+      config: Config
+    }
+    moments = body.moments
+    segments = body.segments
+    config = body.config
+  } catch {
+    return new Response('Payload inválido', { status: 400 })
   }
 
   const encoder = new TextEncoder()
@@ -146,6 +154,7 @@ export async function POST(req: NextRequest) {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
       Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no',
     },
   })
 }
