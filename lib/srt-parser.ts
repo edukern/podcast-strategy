@@ -1,14 +1,21 @@
 // lib/srt-parser.ts
 import type { SRTSegment } from '@/types'
 
-function timeToSeconds(time: string): number {
-  const [hms, ms] = time.split(',')
-  const [h, m, s] = hms.split(':').map(Number)
-  return h * 3600 + m * 60 + s + Number(ms) / 1000
+function timeToSeconds(time: string): number | null {
+  const parts = time.split(',')
+  if (parts.length !== 2) return null
+  const [hms, ms] = parts
+  const hmsParts = hms.split(':')
+  if (hmsParts.length !== 3) return null
+  const [h, m, s] = hmsParts.map(Number)
+  const msNum = Number(ms)
+  if ([h, m, s, msNum].some(isNaN)) return null
+  return h * 3600 + m * 60 + s + msNum / 1000
 }
 
 export function parseSRT(content: string): SRTSegment[] {
-  const blocks = content.trim().split(/\n\n+/)
+  const normalized = content.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+  const blocks = normalized.trim().split(/\n\n+/)
   const segments: SRTSegment[] = []
 
   for (const block of blocks) {
@@ -23,16 +30,14 @@ export function parseSRT(content: string): SRTSegment[] {
 
     const start = timeParts[0].trim()
     const end = timeParts[1].trim()
+
+    const startSeconds = timeToSeconds(start)
+    const endSeconds = timeToSeconds(end)
+    if (startSeconds === null || endSeconds === null) continue
+
     const text = lines.slice(2).join(' ').trim()
 
-    segments.push({
-      index,
-      start,
-      end,
-      startSeconds: timeToSeconds(start),
-      endSeconds: timeToSeconds(end),
-      text,
-    })
+    segments.push({ index, start, end, startSeconds, endSeconds, text })
   }
 
   return segments
@@ -48,6 +53,6 @@ export function getSegmentsBetween(
   endSeconds: number
 ): SRTSegment[] {
   return segments.filter(
-    s => s.startSeconds >= startSeconds && s.endSeconds <= endSeconds
+    s => s.startSeconds < endSeconds && s.endSeconds > startSeconds
   )
 }
